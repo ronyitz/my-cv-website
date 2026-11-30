@@ -256,6 +256,12 @@ h3 {
   margin: 6px 0 0;
 }
 
+.proj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
 .code-link {
   font-weight: 700;
   white-space: nowrap;

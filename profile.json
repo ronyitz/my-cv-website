@@ -2,7 +2,7 @@
   "name": "Ron Yitzhak",
   "title": "Software Developer",
   "location": "Olesh, Israel",
-  "summary": "Software Developer with 5+ years of professional experience building production web applications with Angular and TypeScript. Designed, built, and runs a Node.js backend (Express, MongoDB, Redis) in daily production use: JWT auth with role-based access, MongoDB transactions, BullMQ job queues with scheduled push notifications, structured logging, integration tests against a real database, Docker, and CI/CD. Integrated Claude API features with structured outputs and server-side validation. Works daily with AI coding agents (Claude Code), focused on reliable, maintainable software.",
+  "summary": "Software Developer with 5+ years of professional experience building production web applications with Angular and TypeScript. Designed, built, and runs a Node.js backend (Express, MongoDB, Redis) in daily production use: JWT auth with role-based access, MongoDB transactions, BullMQ job queues with scheduled push notifications, structured logging, integration tests against a real database, Docker, and CI/CD. Built an event-driven activity feed for it on Apache Kafka. Integrated Claude API features with structured outputs and server-side validation. Works daily with AI coding agents (Claude Code), focused on reliable, maintainable software.",
   "yearsOfExperience": "5+",
   "contact": {
     "email": "ronchu90@gmail.com",
@@ -12,7 +12,7 @@
   "skills": [
     {
       "group": "Backend",
-      "items": ["Node.js", "Express", "REST APIs", "JWT", "Role-Based Authorization", "Redis/Valkey", "BullMQ", "Web Push", "Swagger/OpenAPI"]
+      "items": ["Node.js", "Express", "REST APIs", "JWT", "Role-Based Authorization", "Kafka", "Redis/Valkey", "BullMQ", "Web Push", "Swagger/OpenAPI"]
     },
     {
       "group": "Databases",
@@ -70,16 +70,34 @@
     {
       "name": "Home Management System",
       "description": "Full-stack web app with a React frontend and a Node.js/Express REST API for managing household tasks.",
-      "stack": ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Mongoose", "Redis/Valkey", "JWT", "Swagger", "Jest", "Supertest", "GitHub Actions", "Render"],
-      "link": "https://github.com/ronyitz?tab=repositories",
+      "stack": ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Mongoose", "Redis/Valkey", "Kafka", "BullMQ", "Claude API", "Zod", "Pino", "JWT", "Swagger", "Jest", "Supertest", "GitHub Actions", "Render"],
+      "link": "https://github.com/ronyitz/home-cleaning-api",
+      "demo": "https://home-cleaning-ui.vercel.app/",
+      "demoNote": "Free hosting: the first request can take up to a minute.",
       "highlights": [
         "JWT-based authentication, role-based authorization with household-level data isolation, request validation, and centralized error handling.",
         "Web Push notifications (VAPID) that alert household members in real time when a task is completed.",
-        "MongoDB data models and database operations using Mongoose.",
+        "Event-driven activity feed on Apache Kafka (KafkaJS): task and room changes are published as events keyed by household, so each household's events stay in order, and a consumer group builds a MongoDB read model served by its own API endpoint.",
+        "Fault handling around Kafka: idempotent at-least-once consumption (unique event IDs), malformed messages skipped so they don't block a partition, and background reconnection so the API starts even when Kafka is down. Connects to managed Kafka (Aiven) over TLS with SASL/SCRAM.",
+        "BullMQ job queue on Redis: one push job per device with retries and exponential backoff, plus a scheduled weekly digest.",
+        "Free-text AI command (Claude API, structured outputs): finds the tasks a sentence says were done. Model output is treated as untrusted and filtered against the household's own tasks on the server.",
+        "MongoDB data models with Mongoose, and transactions for multi-document writes, such as completing a task together with its history record.",
+        "Structured JSON logging with Pino: a request ID on every response and centralized error logging that leaves out user-submitted values.",
         "Redis/Valkey-based fixed-window rate limiting.",
         "REST API documented with Swagger/OpenAPI.",
-        "API integration tests with Jest and Supertest, and a GitHub Actions CI/CD pipeline that gates deployment to Render on passing tests.",
-        "API containerized with Docker, plus a Docker Compose local environment (API, MongoDB, Redis) with persistent volumes and live reload."
+        "100+ automated tests with Jest and Supertest, and a GitHub Actions CI/CD pipeline that gates deployment to Render on passing tests.",
+        "API containerized with Docker, plus a Docker Compose local environment (API, MongoDB, Redis, Kafka) with persistent volumes and live reload."
+      ]
+    },
+    {
+      "name": "Personal CV Website",
+      "description": "This site: an Angular single-page app with a Node.js/Express server and an AI assistant that answers questions about my experience.",
+      "stack": ["Angular", "TypeScript", "Node.js", "Express", "Claude API", "Render"],
+      "link": "https://github.com/ronyitz/my-cv-website",
+      "highlights": [
+        "Claude API chat that streams answers to the browser and aborts generation when the visitor leaves.",
+        "One JSON profile feeds both the page and the assistant, which is instructed to answer only from it.",
+        "Public endpoint protected with input validation, conversation and message limits, and per-IP rate limiting."
       ]
     }
   ],

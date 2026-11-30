@@ -90,9 +90,17 @@
           <div class="row-body">
             <div class="row-head">
               <h3>{{ proj.name }}</h3>
-              <a class="code-link" [href]="proj.link" target="_blank" rel="noopener">Source code ›</a>
+              <div class="proj-links">
+                @if (proj.demo) {
+                  <a class="code-link" [href]="proj.demo" target="_blank" rel="noopener">Live demo ›</a>
+                }
+                <a class="code-link" [href]="proj.link" target="_blank" rel="noopener">Source code ›</a>
+              </div>
             </div>
             <p class="desc">{{ proj.description }}</p>
+            @if (proj.demoNote) {
+              <p class="sub">{{ proj.demoNote }}</p>
+            }
             @if (proj.highlights.length) {
               <ul class="bullets">
                 @for (h of proj.highlights; track h) {
